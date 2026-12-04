@@ -1,8 +1,8 @@
 # Starlight Surveyor
 
-[![make.fun](https://make.fun/badge/bounty/best-space-exploration-game-20261204-1200)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
-[![make.fun](https://make.fun/badge/entry/best-space-exploration-game-20261204-1200)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
-[![make.fun](https://make.fun/badge/score/best-space-exploration-game-20261204-1200)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
+[![make.fun bounty](https://make.fun/badge/best-space-exploration-game-20261204-1200.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
+[![make.fun rank](https://make.fun/badge/best-space-exploration-game-20261204-1200/Baekdegil/best-space-exploration-game-20261204-1200-entry/rank.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
+[![make.fun reward](https://make.fun/badge/best-space-exploration-game-20261204-1200/Baekdegil/best-space-exploration-game-20261204-1200-entry/reward.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
 
 Entry for the make.fun bounty [Make the best space exploration game](https://make.fun/bounty/best-space-exploration-game-20261204-1200).
 
