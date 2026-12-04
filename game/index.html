@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starlight Surveyor — Survey the Veyl Reach</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Starlight Surveyor: pilot the survey ship SSV Kestrel across the Veyl Reach, scan planets, land and log discoveries"></canvas>
+
+<!-- Top HUD -->
+<header id="hud">
+  <div class="hud-left">
+    <div class="ship-name">SSV KESTREL</div>
+    <div class="meter">
+      <span class="meter-label">FUEL</span>
+      <div class="bar"><div id="fuel-fill" class="fill fuel"></div></div>
+      <span id="fuel-text" class="meter-val">100 / 100</span>
+    </div>
+    <div class="meter">
+      <span class="meter-label">HULL</span>
+      <div class="bar"><div id="hull-fill" class="fill hull"></div></div>
+      <span id="hull-text" class="meter-val">100 / 100</span>
+    </div>
+  </div>
+  <div class="hud-mid">
+    <div class="res" title="Ferrite — iron and construction metal"><span class="res-ico ferrite">▣</span><span id="res-ferrite">0</span></div>
+    <div class="res" title="Helium-3 — reactor fuel"><span class="res-ico helium">◍</span><span id="res-helium">0</span></div>
+    <div class="res" title="Xenocrystal — strange lattice crystal"><span class="res-ico xeno">◆</span><span id="res-xeno">0</span></div>
+    <div class="res" title="Biomass — living samples"><span class="res-ico bio">❋</span><span id="res-bio">0</span></div>
+    <div class="res" title="Relic — fragments of the old expeditions"><span class="res-ico relic">✦</span><span id="res-relic">0</span></div>
+    <div class="score-box">SCORE <span id="score">0</span></div>
+    <div class="clock-box">⏱ <span id="clock">00:00</span> · <span id="speed">0 m/s</span></div>
+  </div>
+  <div class="hud-right">
+    <button id="scan-btn" class="hud-btn primary">SCAN [E]</button>
+    <button id="land-btn" class="hud-btn" disabled>LAND [L]</button>
+    <button id="map-btn" class="hud-btn">CHART [M]</button>
+    <button id="quest-btn" class="hud-btn">QUESTS [Q]</button>
+    <button id="help-btn" class="hud-btn">HELP [H]</button>
+    <button id="sound-btn" class="hud-btn">🔊 SOUND</button>
+    <button id="pause-btn" class="hud-btn">⏸</button>
+  </div>
+</header>
+
+<div id="objective-bar"><span id="objective">Next: First Light — Scan any planet, moon or site in the Reach.</span></div>
+
+<!-- Discovery log -->
+<aside id="log-panel" aria-label="Discovery log">
+  <h2>DISCOVERY LOG <span id="log-count">0 discoveries</span></h2>
+  <ul id="log-list"></ul>
+</aside>
+
+<!-- Quest panel -->
+<aside id="quest-panel" class="hidden" aria-label="Quests">
+  <h2>MISSION LOG <span id="quest-count">0/6 quests</span></h2>
+  <ul id="quest-list"></ul>
+  <button id="quest-close" class="panel-close">Close [Q]</button>
+</aside>
+
+<div id="toasts"></div>
+<div id="hint">WASD / arrows — thrust · Shift — boost · Space — brake · Click a planet to fly there · E — scan · L — land</div>
+
+<!-- Title screen -->
+<div id="title-screen" class="overlay">
+  <div class="panel">
+    <div class="eyebrow">A SURVEY OF THE VEYL REACH</div>
+    <h1>STARLIGHT<br>SURVEYOR</h1>
+    <p class="tagline">Pilot the SSV <em>Kestrel</em> across a seeded star system. Fuel is finite,
+      the chart is blank, and something past the far world is broadcasting.</p>
+    <ul class="pitch">
+      <li><strong>Scan</strong> planets, moons, a derelict and an anomaly — each one answers.</li>
+      <li><strong>Land</strong> to collect Ferrite, Helium-3, Xenocrystals, Biomass and Relics.</li>
+      <li><strong>Watch your fuel.</strong> Dock at Meridian Anchorage or find a fuel cache — or drift.</li>
+      <li><strong>Finish all six quests</strong> to complete the survey. Hazards: asteroid belt, solar flares, Zephyr's gravity well.</li>
+    </ul>
+    <button id="start-btn" class="big-btn">▶ &nbsp;BEGIN SURVEY</button>
+    <p class="controls-line">WASD thrust · Shift boost · Space brake · Click to set a course · E scan · L land · M star chart · Q quests · H help · P pause</p>
+    <p class="fine">An original game. No network, no account, no download — it runs from its own files.</p>
+  </div>
+</div>
+
+<!-- Help screen -->
+<div id="help-screen" class="overlay hidden">
+  <div class="panel">
+    <h2>HOW TO SURVEY</h2>
+    <div class="help-grid">
+      <div><strong>Fly</strong><br>WASD or arrow keys thrust. Hold Shift to boost (burns fuel faster). Space brakes. Click anywhere in space — or a planet — to set an autopilot course.</div>
+      <div><strong>Scan</strong><br>Press E (or SCAN). The pulse reveals every body it crosses: what it is, what it holds, and a line in the discovery log. Cooldown 6s.</div>
+      <div><strong>Land</strong><br>Fly close to a body and slow below 60 m/s, then press L (or LAND). You collect its cargo once. Dock at Meridian Anchorage to refuel and repair, free.</div>
+      <div><strong>Fuel</strong><br>Every burn costs fuel. Fuel caches (gold pods) hold +45. Run dry far from help and the survey ends.</div>
+      <div><strong>Hazards</strong><br>Asteroids in the belt hurt on impact. Aurelia Prime's flares scour hulls up close. Zephyr's gravity well pulls.</div>
+      <div><strong>Win</strong><br>Complete all six quests in the Mission Log (Q) — scan, salvage the Hollow Choir, answer the Pale Signal, bring home a full hold.</div>
+    </div>
+    <button id="help-close" class="big-btn">CLOSE [H]</button>
+  </div>
+</div>
+
+<!-- Pause screen -->
+<div id="pause-screen" class="overlay hidden">
+  <div class="panel small">
+    <h2>PAUSED</h2>
+    <p>The Kestrel holds position. The Reach waits.</p>
+    <button id="resume-btn" class="big-btn">RESUME [P]</button>
+  </div>
+</div>
+
+<!-- End screen -->
+<div id="end-screen" class="overlay hidden">
+  <div class="panel small">
+    <h2 id="end-title">MISSION FAILED</h2>
+    <p id="end-reason"></p>
+    <p id="end-stats" class="stats"></p>
+    <button id="end-restart" class="big-btn">FLY AGAIN [R]</button>
+    <button id="restart-btn" class="big-btn ghost">RESTART</button>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<pre id="errors" aria-hidden="true"></pre>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
